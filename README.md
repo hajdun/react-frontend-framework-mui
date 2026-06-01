@@ -7,6 +7,9 @@ Starter for MUI demo
 # Practice
 
 - install mui to the project
+```
+npm install @mui/material @emotion/react @emotion/styled --save
+```
 - replace "generate excuses" button with mui button
 - add mui navigation
 - check if it is responive, fix if not
