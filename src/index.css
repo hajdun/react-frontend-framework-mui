@@ -21,3 +21,23 @@ body {
   background-color: var(--color-bg);
   transition: background-color var(--transition-interactive), color var(--transition-interactive);
 }
+
+a {
+  color: white;
+}
+
+a:hover {
+  color: aqua;
+}
+
+a.active {
+  color: red;
+}
+
+a.pending {
+  animate: pulse 1s infinite;
+}
+
+a.transitioning {
+  /* css transition is running */
+}
