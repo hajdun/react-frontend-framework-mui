@@ -17,15 +17,12 @@ export default function App() {
 
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
 
+
   return (
     <>
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'var(--space-8) var(--space-4)' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/excuses" element={<Excuses />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
+
       </main>
     </>
   )

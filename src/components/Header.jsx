@@ -46,7 +46,6 @@ export default function Header({ theme, onToggleTheme }) {
                 <button
                     onClick={onToggleTheme}
                     aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-
                 >
                     {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
                 </button>
