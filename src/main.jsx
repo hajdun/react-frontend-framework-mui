@@ -6,36 +6,13 @@ import Header from "./components/Header"
 import Home from "./pages/Home"
 import Excuses from "./pages/Excuses"
 import About from "./pages/About"
+import BasePage from "./components/BasePage"
 
-
-function RootLayout() {
-
-  const [theme, setTheme] = useState(() => {
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
-    return 'light'
-  })
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-  }, [theme])
-
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
-
-
-  return (
-    <div >
-      <Header onToggleTheme={toggleTheme} theme={theme} />
-      <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'var(--space-8) var(--space-4)' }}>
-        <Outlet />
-      </main>
-    </div>
-  )
-}
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <RootLayout />,   // ← wraps everything
+    element: <BasePage />,   // ← wraps everything
     children: [
       { index: true, element: <Home /> },
       { path: '/', element: <Home /> },

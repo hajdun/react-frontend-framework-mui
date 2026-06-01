@@ -20,7 +20,7 @@ const pages = [{ name: 'Home', path: "/" }, { name: 'Excuses', path: "/excuses" 
 
 
 
-function ResponsiveAppBar({ theme, onToggleTheme }) {
+function ResponsiveAppBar({ theme, mode, onToggleTheme }) {
     const [anchorElNav, setAnchorElNav] = React.useState(null);
     const [anchorElUser, setAnchorElUser] = React.useState(null);
 
@@ -150,9 +150,9 @@ function ResponsiveAppBar({ theme, onToggleTheme }) {
                             }}
 
                             onClick={onToggleTheme}
-                            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                            aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`}
                         >
-                            {theme === 'dark' ? <SunnyIcon /> : <BedtimeIcon />}
+                            {mode === 'dark' ? <SunnyIcon /> : <BedtimeIcon />}
                         </IconButton>
                     </Box>
                 </Toolbar>
