@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Button from '@mui/material/Button';
 
 const EXCUSES = [
     "Mercury is in retrograde and my productivity algorithm is recalibrating.",
@@ -40,21 +41,21 @@ export default function Excuses() {
                 Professionally crafted reasons to delay any task. For personal use only.
             </p>
 
-            <button
+            <Button variant="contained"
                 onClick={generate}
             >
                 Generate Excuse
-            </button>
+            </Button>
 
             {excuse && (
                 <div >
                     <p >"{excuse}"</p>
-                    <button
+                    <Button variant="contained"
                         onClick={copy}
 
                     >
                         {copied ? 'Copied!' : 'Copy to clipboard'}
-                    </button>
+                    </Button>
                 </div>
             )}
         </div>

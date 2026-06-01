@@ -11,6 +11,7 @@ Starter for MUI demo
 npm install @mui/material @emotion/react @emotion/styled --save
 ```
 - replace "generate excuses" button with mui button
+how to: https://mui.com/material-ui/getting-started/usage/
 - add mui navigation
 - check if it is responive, fix if not
 - extra: add dark mode
