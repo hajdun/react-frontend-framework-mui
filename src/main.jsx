@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { useState, useEffect, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom'
@@ -9,14 +9,23 @@ import About from "./pages/About"
 
 
 function RootLayout() {
+
+  const [theme, setTheme] = useState(() => {
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
+    return 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
+
+
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      minHeight: '100dvh',
-    }}>
-      <Header />
-      <main style={{ flex: 1 }}>   {/* ← this grows to fill all available space */}
+    <div >
+      <Header onToggleTheme={toggleTheme} theme={theme} />
+      <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'var(--space-8) var(--space-4)' }}>
         <Outlet />
       </main>
     </div>
